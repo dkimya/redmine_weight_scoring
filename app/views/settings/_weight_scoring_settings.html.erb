@@ -1,0 +1,77 @@
+<fieldset>
+  <legend>Weight Configuration</legend>
+  
+  <p>
+    <label>Valid Weight Values (comma-separated):</label>
+    <%= text_field_tag 'settings[weight_values]', @settings['weight_values'], size: 30 %>
+    <em class="info">Default: 1,3,5,8,13</em>
+  </p>
+</fieldset>
+
+<fieldset>
+  <legend>Guardrails</legend>
+  
+  <p>
+    <label>
+      <%= check_box_tag 'settings[require_weight_approval]', '1', @settings['require_weight_approval'] == '1' %>
+      Require weight approval before moving to In Progress
+    </label>
+  </p>
+  
+  <p>
+    <label>
+      <%= check_box_tag 'settings[lock_weight_after_in_progress]', '1', @settings['lock_weight_after_in_progress'] == '1' %>
+      Lock weight after issue status is In Progress
+    </label>
+  </p>
+</fieldset>
+
+<fieldset>
+  <legend>Completion Factors</legend>
+  
+  <p>
+    <label>On Time:</label>
+    <%= text_field_tag 'settings[completion_on_time]', @settings['completion_on_time'], size: 10 %>
+    <em class="info">Recommended: 1.0</em>
+  </p>
+  
+  <p>
+    <label>Late:</label>
+    <%= text_field_tag 'settings[completion_late]', @settings['completion_late'], size: 10 %>
+    <em class="info">Recommended: 0.8</em>
+  </p>
+  
+  <p>
+    <label>Reopened:</label>
+    <%= text_field_tag 'settings[completion_reopened]', @settings['completion_reopened'], size: 10 %>
+    <em class="info">Recommended: 0.6</em>
+  </p>
+</fieldset>
+
+<fieldset>
+  <legend>Quality Factors</legend>
+  
+  <p>
+    <label>No Rework:</label>
+    <%= text_field_tag 'settings[quality_no_rework]', @settings['quality_no_rework'], size: 10 %>
+    <em class="info">Recommended: 1.0</em>
+  </p>
+  
+  <p>
+    <label>Minor Rework:</label>
+    <%= text_field_tag 'settings[quality_minor_rework]', @settings['quality_minor_rework'], size: 10 %>
+    <em class="info">Recommended: 0.9</em>
+  </p>
+  
+  <p>
+    <label>Major Rework:</label>
+    <%= text_field_tag 'settings[quality_major_rework]', @settings['quality_major_rework'], size: 10 %>
+    <em class="info">Recommended: 0.7</em>
+  </p>
+</fieldset>
+
+<div class="box">
+  <h3>Scoring Formula</h3>
+  <p><strong>Ticket Score = Weight × Completion Factor × Quality Factor</strong></p>
+  <p><strong>Employee Monthly Score = Σ Ticket Scores</strong></p>
+</div>

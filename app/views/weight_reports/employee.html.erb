@@ -1,0 +1,72 @@
+<div class="contextual">
+  <%= form_tag employee_weight_reports_path(id: @user.id), method: :get, class: 'form-inline' do %>
+    <%= select_month(@month, {}, {name: 'month'}) %>
+    <%= select_year(@year, {start_year: Date.today.year - 2, end_year: Date.today.year}, {name: 'year'}) %>
+    <%= submit_tag 'Apply', class: 'btn btn-primary' %>
+  <% end %>
+</div>
+
+<h2><%= @user.name %> - Performance Report</h2>
+<h3><%= Date::MONTHNAMES[@month] %> <%= @year %></h3>
+
+<div class="box">
+  <h4>Summary</h4>
+  <ul>
+    <li><strong>Total Issues:</strong> <%= @issues.count %></li>
+    <li><strong>Total Score:</strong> <%= number_with_precision(@total_score, precision: 2) %></li>
+    <li><strong>Average Score per Issue:</strong> 
+      <%= @issues.count > 0 ? number_with_precision(@total_score / @issues.count, precision: 2) : 'N/A' %>
+    </li>
+  </ul>
+</div>
+
+<h3>Issue Breakdown</h3>
+
+<table class="list issues">
+  <thead>
+    <tr>
+      <th>Issue</th>
+      <th>Tracker</th>
+      <th>Subject</th>
+      <th>Weight</th>
+      <th>Delivery</th>
+      <th>Quality</th>
+      <th>Completion Factor</th>
+      <th>Quality Factor</th>
+      <th>Score</th>
+    </tr>
+  </thead>
+  <tbody>
+    <% @issue_details.each do |detail| %>
+      <% issue = detail[:issue] %>
+      <% delivery_field = IssueCustomField.find_by(name: 'Delivery Status') %>
+      <% quality_field = IssueCustomField.find_by(name: 'Quality Outcome') %>
+      
+      <tr class="<%= cycle('odd', 'even') %>">
+        <td><%= link_to "##{issue.id}", issue_path(issue) %></td>
+        <td><%= issue.tracker.name %></td>
+        <td><%= truncate(issue.subject, length: 50) %></td>
+        <td><%= detail[:weight] %></td>
+        <td><%= issue.custom_field_value(delivery_field) if delivery_field %></td>
+        <td><%= issue.custom_field_value(quality_field) if quality_field %></td>
+        <td><%= number_with_precision(detail[:completion_factor], precision: 2) %></td>
+        <td><%= number_with_precision(detail[:quality_factor], precision: 2) %></td>
+        <td><strong><%= number_with_precision(detail[:score], precision: 2) %></strong></td>
+      </tr>
+    <% end %>
+  </tbody>
+  <tfoot>
+    <tr>
+      <td colspan="8" style="text-align: right;"><strong>Total Score:</strong></td>
+      <td><strong><%= number_with_precision(@total_score, precision: 2) %></strong></td>
+    </tr>
+  </tfoot>
+</table>
+
+<% if @issue_details.empty? %>
+  <p class="nodata">No completed issues found for this period.</p>
+<% end %>
+
+<p>
+  <%= link_to '← Back to Reports', weight_reports_path(year: @year, month: @month) %>
+</p>

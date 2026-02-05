@@ -1,0 +1,115 @@
+<div class="contextual">
+  <%= form_tag weight_reports_path, method: :get, class: 'form-inline' do %>
+    <%= select_month(@month, {}, {name: 'month'}) %>
+    <%= select_year(@year, {start_year: Date.today.year - 2, end_year: Date.today.year}, {name: 'year'}) %>
+    <%= submit_tag 'Apply', class: 'btn btn-primary' %>
+  <% end %>
+</div>
+
+<h2>Performance Reports - <%= Date::MONTHNAMES[@month] %> <%= @year %></h2>
+
+<div class="splitcontentleft">
+  <h3>Overview</h3>
+  <ul>
+    <li><strong>Total Issues Completed:</strong> <%= @total_issues %></li>
+    <li><strong>Total Weight:</strong> <%= @total_weight %></li>
+    <li><strong>Total Score:</strong> <%= number_with_precision(@total_score, precision: 2) %></li>
+  </ul>
+</div>
+
+<div class="splitcontentright">
+  <h3>Weight Guide</h3>
+  <table class="list">
+    <thead>
+      <tr>
+        <th>Weight</th>
+        <th>Definition</th>
+        <th>Examples</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>1</td>
+        <td>Trivial</td>
+        <td>Config, typo, small data fix</td>
+      </tr>
+      <tr>
+        <td>3</td>
+        <td>Small</td>
+        <td>Simple bug, small UI change</td>
+      </tr>
+      <tr>
+        <td>5</td>
+        <td>Medium</td>
+        <td>Feature change, API update</td>
+      </tr>
+      <tr>
+        <td>8</td>
+        <td>Large</td>
+        <td>Complex logic, refactor</td>
+      </tr>
+      <tr>
+        <td>13</td>
+        <td>Very Large</td>
+        <td>Risky, cross-system change</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<div style="clear: both;"></div>
+
+<h3>Employee Performance Scores</h3>
+
+<table class="list issues">
+  <thead>
+    <tr>
+      <th>Rank</th>
+      <th>Employee</th>
+      <th>Score</th>
+      <th>Actions</th>
+    </tr>
+  </thead>
+  <tbody>
+    <% rank = 1 %>
+    <% @employee_scores.each do |user, score| %>
+      <tr class="<%= cycle('odd', 'even') %>">
+        <td><%= rank %></td>
+        <td><%= link_to user.name, user_path(user) %></td>
+        <td><strong><%= number_with_precision(score, precision: 2) %></strong></td>
+        <td>
+          <%= link_to 'View Details', employee_weight_reports_path(id: user.id, year: @year, month: @month), class: 'icon icon-zoom-in' %>
+        </td>
+      </tr>
+      <% rank += 1 %>
+    <% end %>
+  </tbody>
+</table>
+
+<% if @employee_scores.empty? %>
+  <p class="nodata"><%= l(:label_no_data) %></p>
+<% end %>
+
+<h3>Scoring Formula</h3>
+<div class="box">
+  <p><strong>Ticket Score</strong> = Weight × Completion Factor × Quality Factor</p>
+  <p><strong>Employee Score</strong> = Σ Ticket Scores</p>
+  
+  <h4>Factors:</h4>
+  <ul>
+    <li><strong>Completion Factor:</strong>
+      <ul>
+        <li>On time → 1.0</li>
+        <li>Late → 0.8</li>
+        <li>Reopened → 0.6</li>
+      </ul>
+    </li>
+    <li><strong>Quality Factor:</strong>
+      <ul>
+        <li>No rework → 1.0</li>
+        <li>Minor rework → 0.9</li>
+        <li>Major rework → 0.7</li>
+      </ul>
+    </li>
+  </ul>
+</div>

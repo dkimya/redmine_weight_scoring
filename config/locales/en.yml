@@ -1,0 +1,18 @@
+en:
+  permission_approve_ticket_weight: "Approve ticket weight"
+  permission_view_weight_reports: "View performance reports"
+  
+  label_weight_reports: "Performance Reports"
+  label_ticket_weight: "Ticket Weight"
+  label_quality_outcome: "Quality Outcome"
+  label_delivery_status: "Delivery Status"
+  
+  label_weight_guide: "Weight Definition Guide"
+  label_scoring_formula: "Scoring Formula"
+  
+  error_weight_required_before_progress: "Ticket weight must be set before moving to In Progress"
+  error_weight_locked: "Ticket weight cannot be changed after the issue is In Progress"
+  
+  field_ticket_weight: "Ticket Weight"
+  field_quality_outcome: "Quality Outcome"
+  field_delivery_status: "Delivery Status"
